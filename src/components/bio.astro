@@ -1,0 +1,60 @@
+---
+import { aboutMe } from '../data/about-me'
+const { bio, skills } = aboutMe
+---
+
+<section class="bio">
+  <h2>About Me</h2>
+  <p>{bio}</p>
+
+  <section class="skills">
+    <h3>Technologies</h3>
+    <ul>
+      {skills.map((skill) => <li>{skill}</li>)}
+    </ul>
+  </section>
+</section>
+
+<style>
+  .bio {
+    margin-bottom: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid #e5e5e5;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  p {
+    color: #444;
+    line-height: 1.7;
+    max-width: 620px;
+    margin-bottom: 1.5rem;
+  }
+
+  h3 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #888;
+    margin-bottom: 0.75rem;
+  }
+
+  ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  li {
+    background: #f4f4f5;
+    padding: 0.3rem 0.8rem;
+    border-radius: 4px;
+    font-size: 0.875rem;
+    color: #444;
+  }
+</style>

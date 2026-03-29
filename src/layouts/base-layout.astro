@@ -1,0 +1,107 @@
+---
+interface Props {
+  title: string
+}
+
+import { aboutMe } from '../data/about-me'
+
+const { title } = Astro.props
+const { fullName } = aboutMe
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={`${fullName} - Personal Site`} />
+    <title>{title} | {fullName}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="/" class="logo">{fullName}</a>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/projects">Projects</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer>
+      <p>© {new Date().getFullYear()} {fullName}</p>
+    </footer>
+  </body>
+</html>
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: system-ui, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: #1a1a1a;
+  }
+
+  header {
+    border-bottom: 1px solid #e5e5e5;
+    padding: 1rem 2rem;
+  }
+
+  nav {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+  }
+
+  ul a {
+    text-decoration: none;
+    color: #555;
+    font-size: 0.95rem;
+  }
+
+  ul a:hover {
+    color: #1a1a1a;
+  }
+
+  main {
+    flex: 1;
+    max-width: 900px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+  }
+
+  footer {
+    border-top: 1px solid #e5e5e5;
+    padding: 1.5rem 2rem;
+    text-align: centre;
+    font-size: 0.85rem;
+    color: #888;
+  }
+</style>
